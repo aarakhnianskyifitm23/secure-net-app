@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+server/certs/
+server/logs/
+server/.jwt_secret
+.token
