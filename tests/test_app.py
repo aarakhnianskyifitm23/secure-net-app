@@ -54,7 +54,7 @@ def test_login_ok_and_me():
     r = login("alice", "Alice#2026")
     assert r.status_code == 200
     me = client.get("/me", headers=hdr(r.json()["access_token"]))
-    assert me.status_code == 200 and me.json()["username"] == "alice"
+    assert me.status_code == 200 and me.json()["user"] == "alice"
 
 
 def test_wrong_password_and_unknown_user_same_message():
