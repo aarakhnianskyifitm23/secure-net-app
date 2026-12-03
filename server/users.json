@@ -1,0 +1,14 @@
+{
+  "admin": {
+    "pwd": "$2b$12$ugUFCTw0j1jWqsXFSkmxhON/Gpdla6cxlUNIp/O1JnDAd7F5jASpm",
+    "role": "admin",
+    "mfa_enabled": false,
+    "totp_secret": null
+  },
+  "alice": {
+    "pwd": "$2b$12$ijmfgYTjlPDyOd2Q/KiVCu.PdwoKpkYpsl476vwq8.lTszEdeUtla",
+    "role": "user",
+    "mfa_enabled": false,
+    "totp_secret": null
+  }
+}
