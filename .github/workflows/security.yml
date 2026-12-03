@@ -1,0 +1,53 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest httpx bandit pip-audit
+
+      - name: Unit and security tests (pytest)
+        run: python -m pytest -q tests
+
+      - name: Bandit (static analysis, medium+ severity fails the build)
+        run: |
+          set -o pipefail
+          bandit -r server client tools -ll -f txt | tee bandit-report.txt
+
+      - name: pip-audit (vulnerable dependencies fail the build)
+        run: |
+          set -o pipefail
+          pip-audit -r requirements.txt | tee pip-audit-report.txt
+
+      - name: Certificate generation smoke test
+        run: |
+          bash server/scripts/gencerts.sh 10.0.0.5
+          openssl verify -CAfile server/certs/ca.crt server/certs/server.crt
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: |
+            bandit-report.txt
+            pip-audit-report.txt
